@@ -2,8 +2,32 @@ import casa.*
 
 describe "casa de pepe y julian" {
 
-  // Descomentar si hiciera falta un metodo para inicializar el ambiente
-  // method initialize() {
-  // }
+  
+  method initialize() {
+    cuentaCorriente.configurarSaldo(300)
+  }
+
+  test "Test de cuentas1" {
+    casa.realizarGasto(200)
+    assert.equals(100, cuentaCorriente.saldoActual())
+    assert.equals(200, casa.montoTotalDeGastos())
+    casa.realizarGasto(400)
+    assert.equals((-300), cuentaCorriente.saldoActual())
+    assert.equals(600, casa.montoTotalDeGastos())
+    casa.cambiarDeMes()
+    assert.equals(0, casa.montoTotalDeGastos())
+  }
 
 }
+
+/*
+#### Cuenta corriente
+
+- Configurar la casa con la cuenta corriente con saldo 300. El total gastado en el mes es 0.  
+- Hacer un gasto de 200. El saldo queda en 100. El total gastado del mes es 200.  
+- Hacer un gasto de 400. El saldo queda en -300. El total gastado del mes es 600.  
+- Indicar que cambió el mes. El total gastado ahora es 0.  
+
+
+
+*/

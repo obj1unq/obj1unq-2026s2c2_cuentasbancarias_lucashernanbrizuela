@@ -13,17 +13,24 @@ Para este ejercicio se pide tanto la implementación de los objetos que resuelva
 
 Pepe y Julián formaron una pareja y comenzaron a vivir juntos. Nos pidieron que les ayudáramos con un sistema para administrar los gastos de su casa.
 
+pepe julian objetos?
+casa objeto?
+
+
 ### Gastos y cuentas bancarias
 
 Para las distintas actividades de la casa (comprar víveres, hacer reparaciones, etc.) es necesario realizar gastos. Si bien Pepe y Julián poseen varias cuentas bancarias, eligen una de ellas como predeterminada para gestionar los gastos: es decir, cada vez que se produce un gasto, se extrae de esa cuenta el importe correspondiente.
 
-Además, se necesita recordar el monto total de gastos realizados durante el mes.
+Además, se necesitaHo recordar el monto total de gastos realizados durante el mes.
+
+cuentaPrederterminada  objeto?
 
 ### Tipos de cuentas
 
 En esta casa se tiene una cuenta corriente y una cuenta con gastos de mantenimiento, y de cada una se conoce su saldo, y es posible extraer y depositar dinero. 
 
 1. **Cuenta corriente**: al depositar un monto de dinero, este se suma al saldo, y al extraer un monto, se resta. Esta cuenta permite tener saldos negativos sin límite.
+
 2. **Cuenta con gastos de mantenimiento**: se aplica un costo a cada depósito. Es decir que al depositar, suma el importe indicado menos el costo por operación, pero al extraer, resta normalmente. También permite saldo negativo, pero no permite un depósito de un monto menor o igual al costo de operación.
 
 ### Requerimientos
