@@ -18,15 +18,24 @@ describe "casa de pepe y julian" {
     assert.equals(0, casa.montoTotalDeGastos())
   }
 
+  test "Test de cuentas2" {
+    cuentaCorriente.configurarSaldo(150)
+    cuentaConGastosDeMantenimiento.configurarSaldo(-20)
+    assert.equals(150, cuentaCombinada.saldoActual())
+  }
+
 }
 
 /*
-#### Cuenta corriente
+#### Saldos cuenta combinada
+Ejemplos del saldo final de la cuenta combinada, según los saldos de la cuenta primaria y secundaria. Para estas pruebas da lo mismo cuál es la cuenta primaria y cuál la secundaria.  
 
-- Configurar la casa con la cuenta corriente con saldo 300. El total gastado en el mes es 0.  
-- Hacer un gasto de 200. El saldo queda en 100. El total gastado del mes es 200.  
-- Hacer un gasto de 400. El saldo queda en -300. El total gastado del mes es 600.  
-- Indicar que cambió el mes. El total gastado ahora es 0.  
+| Saldo cuenta primaria | Saldo cuenta secundaria | Saldo cuenta combinada |
+| --------------------- | ----------------------- | ---------------------- |
+| 200                   | 50                      | 250                    |
+| -50                   | 200                     | 200                    |
+| 150                   | -20                     | 150                    |
+| -40                   | -60                     | 0                      |
 
 
 

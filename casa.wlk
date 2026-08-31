@@ -18,6 +18,7 @@ object casa {
 
 }
 
+
 object cuentaCorriente {
     var saldoActual = 0
 
@@ -68,26 +69,74 @@ object cuentaConGastosDeMantenimiento {
       }
     }
 
+    method configurarSaldo(monto) {
+        saldoActual = monto
+    }
+
+
+}
+
+
+object cuentaCombinada {
+  var cuentaPrimaria   = cuentaConGastosDeMantenimiento
+  var cuentaSecundaria = cuentaCorriente
+
+  method depositar(monto) {
+    cuentaPrimaria.depositar(monto)
+  }
+
+  method extraer(monto) {
+    self.esPosibleExtraer(monto, (cuentaPrimaria.saldoActual() + cuentaSecundaria.saldoActual()))
+    self.esPosibleExtraer(monto, cuentaPrimaria.saldoActual())
+    cuentaPrimaria.extraer(monto)
+    cuentaSecundaria.extraer(monto-cuentaPrimaria.saldoActual())
+  }
+
+  method esPosibleExtraer(monto,saldoActual) {
+    if (monto > saldoActual){
+      self.error("No es posible extraer el dinero")
+    }
+  }
+
+  method saldoActual() {
+    return self.saldoSICeroSIno(cuentaPrimaria.saldoActual()) + self.saldoSICeroSIno(cuentaSecundaria.saldoActual())
+  }
+
+  method saldoSICeroSIno(saldo) {
+    if (saldo > 0){
+      return saldo
+    }else{
+      return 0
+    }
+  }
+
 
 }
 
 
 
 /*
-En esta casa se tiene una cuenta corriente y una cuenta con gastos de mantenimiento, y de cada una se conoce su saldo, y es posible extraer y 
-depositar dinero. 
+## Ejercicio 2. Cuentas combinadas
 
-1. **Cuenta corriente**: al depositar un monto de dinero, este se suma al saldo, y al extraer un monto, se resta. 
-Esta cuenta permite tener saldos negativos sin límite.
+Una **cuenta combinada** es una cuenta que se basa en otras 2 cuentas, una _primaria_ y una _secundaria_, de la siguiente manera:
 
-2. **Cuenta con gastos de mantenimiento**: se aplica un costo a cada depósito.
- Es decir que al depositar, suma el importe indicado menos el costo por operación, pero al extraer, resta normalmente. 
- También permite saldo negativo, pero no permite un depósito de un monto menor o igual al costo de operación.
+- Si se deposita, el importe va a la primaria.  
+- Si se extrae:  
+  - Primero se descuenta de la primaria todo lo posible, sin dejarla en negativo.  
+  - Lo que reste pagar se descuenta de la secundaria.  
 
-### Requerimientos
-- Para cada cuenta, poder depositar, extraer y conocer el saldo.  
-- Configurar una cuenta predeterminada para utilizar en los gastos de la casa.  
-- Realizar un gasto en la casa, indicando el monto.  
-- Saber el monto total gastado en la casa durante el mes actual.  
-- Indicar el cambio de mes.  
+Es importante la siguiente restricción: 
+en este esquema ninguna de las dos puede quedar con saldo negativo (a diferencia de las otras cuentas por separado). 
+
+Es decir que la cuenta combinada solo puede utilizar el saldo positivo de sus cuentas internas.
+
+Si una de las cuentas internas tiene un monto negativo (por ejemplo -100), 
+la cuenta combinada la considera como si estuviera en 0, y no podría extraer nada de ahí.
+
+Similarmente, si una cuenta interna tiene saldo 100, no es posible extraer 200, aunque la cuenta interna por si sola acepte saldo negativo.
+
+Se puede considerar que el saldo de una cuenta combinada es *la suma de los saldos positivos* de la primaria y la secundaria, 
+y que no se puede realizar ninguna extracción que supere ese monto.
+
+Tip: El método max de los números puede simplificar el código: `0.max(100)` da `100`, mientras que `0.max(-100)` da 0
 */
