@@ -1,0 +1,42 @@
+import casa.*
+
+describe "casa de pepe y julian" {
+
+    method initialize(){
+        casa.romperAlgo(1000)
+    }
+
+    test "Test casa de viveros y reparaciones" {
+      assert.equals(1000, casa.cantidadDeMonto())
+      assert.that(not casa.tieneVíveresSuficientes())
+      assert.that(casa.hayQueHacerReparaciones())
+      assert.that(not casa.estaEnOrden())
+
+      assert.throwsException({ casa.comprarViveres(80,2) })
+      assert.equals(30, casa.cantidadDeViveres())
+
+
+      casa.comprarViveres(20,2)
+      assert.that(casa.tieneVíveresSuficientes())
+      assert.equals(50, casa.cantidadDeViveres())
+      assert.that(not casa.estaEnOrden())
+
+      assert.equals(1960, cuentaCorriente.saldoActual())
+      assert.equals(40, casa.montoTotalDeGastos())
+      
+      casa.realizarReparaciones()
+      assert.that(not casa.hayQueHacerReparaciones())
+      assert.that(casa.estaEnOrden())
+      assert.equals(960, cuentaCorriente.saldoActual())
+      assert.equals(1040, casa.montoTotalDeGastos())
+
+
+    }
+
+}
+
+/*
+  
+
+
+*/

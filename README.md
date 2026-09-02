@@ -13,17 +13,24 @@ Para este ejercicio se pide tanto la implementación de los objetos que resuelva
 
 Pepe y Julián formaron una pareja y comenzaron a vivir juntos. Nos pidieron que les ayudáramos con un sistema para administrar los gastos de su casa.
 
+pepe julian objetos?
+casa objeto?
+
+
 ### Gastos y cuentas bancarias
 
 Para las distintas actividades de la casa (comprar víveres, hacer reparaciones, etc.) es necesario realizar gastos. Si bien Pepe y Julián poseen varias cuentas bancarias, eligen una de ellas como predeterminada para gestionar los gastos: es decir, cada vez que se produce un gasto, se extrae de esa cuenta el importe correspondiente.
 
-Además, se necesita recordar el monto total de gastos realizados durante el mes.
+Además, se necesitaHo recordar el monto total de gastos realizados durante el mes.
+
+cuentaPrederterminada  objeto?
 
 ### Tipos de cuentas
 
 En esta casa se tiene una cuenta corriente y una cuenta con gastos de mantenimiento, y de cada una se conoce su saldo, y es posible extraer y depositar dinero. 
 
 1. **Cuenta corriente**: al depositar un monto de dinero, este se suma al saldo, y al extraer un monto, se resta. Esta cuenta permite tener saldos negativos sin límite.
+
 2. **Cuenta con gastos de mantenimiento**: se aplica un costo a cada depósito. Es decir que al depositar, suma el importe indicado menos el costo por operación, pero al extraer, resta normalmente. También permite saldo negativo, pero no permite un depósito de un monto menor o igual al costo de operación.
 
 ### Requerimientos
@@ -86,8 +93,11 @@ Ejemplos del saldo final de la cuenta combinada, según los saldos de la cuenta 
 #### Gastos con la cuenta combinada
 
 - Configurar la casa para que use la cuenta combinada.  
+
 - Configurar la cuenta combinada con:  
+
   - La primaria es la cuenta con gastos con 20 pesos de costo de operación y 0 de saldo.  
+
   - La secundaria es la cuenta corriente con 300 pesos de saldo.  
 
 - Se depositan 100 pesos en la combinada (van a la primaria, quedando 80 efectivos).  
@@ -95,7 +105,6 @@ Ejemplos del saldo final de la cuenta combinada, según los saldos de la cuenta 
 - Verificar que el saldo de la combinada es 380 y el saldo de la cuenta con gastos es 80.  
 
 - Si se gasta 280 pesos, como salen 80 de la cuenta con gastos y 200 de la cuenta corriente, entonces hay que verificar que el total gastado es 280, el saldo de la combinada es 100, la cuenta con gastos queda en 0 y la cuenta corriente en 100.  
-
 - Se intenta depositar 10 pesos en la combinada. No se puede. El saldo sigue siendo 100.  
 - Se intenta hacer un gasto de 1000 pesos. No se puede. El saldo de la cuenta combinada sigue siendo 100 y el de la cuenta con gastos 0.  
 
@@ -135,6 +144,7 @@ y una cuenta corriente con 2000 pesos
   - Tiene víveres suficientes. 
   - los viveres son 50 
   - No está en orden.  
+  
   - El saldo de la cuenta corriente es 1960
   - el gasto mensual es de 40
 - realizar las reparaciones y verificar que:
@@ -148,6 +158,8 @@ y una cuenta corriente con 2000 pesos
 ---
 
 ## Ejercicio 4: Estrategias de Mantenimiento
+
+//realizarMantenimiento
 
 Cada vez que cambia el mes, Pepe y Julián hacen un mantenimiento de la casa. 
 Esto consiste en hacer acciones tales como comprar víveres y/o efectuar reparaciones utilizando lo resuelto en el punto anterior. 
