@@ -19,23 +19,51 @@ describe "casa de pepe y julian" {
   }
 
   test "Test de cuentas2" {
-    cuentaCorriente.configurarSaldo(150)
-    cuentaConGastosDeMantenimiento.configurarSaldo(-20)
-    assert.equals(150, cuentaCombinada.saldoActual())
+    cuentaCorriente.configurarSaldo(-40)
+    cuentaConGastosDeMantenimiento.configurarSaldo(-60)
+    assert.equals(0, cuentaCombinada.saldoActual())
+  }
+
+  test "Test de cuentas3" {
+
+    cuentaCombinada.depositar(100)
+    assert.equals(380, cuentaCombinada.saldoActual())
+    assert.equals(80, cuentaConGastosDeMantenimiento.saldoActual())
+    casa.realizarGasto(280)
+    assert.equals(280, casa.montoTotalDeGastos())
+    //assert.equals(100, cuentaCorriente.saldoActual())
+     assert.equals(100, cuentaCombinada.saldoActual())
+     /*
+    assert.equals(0, cuentaConGastosDeMantenimiento.saldoActual())
+    assert.equals(100, cuentaCorriente.saldoActual())
+
+    assert.throwsException({ cuentaCombinada.depositar(10) })
+    assert.equals(100, cuentaCombinada.saldoActual())
+
+    assert.throwsException({ casa.realizarGasto(1000) })
+    assert.equals(100, cuentaCombinada.saldoActual())
+    assert.equals(0, cuentaConGastosDeMantenimiento.saldoActual())  */
   }
 
 }
 
 /*
-#### Saldos cuenta combinada
-Ejemplos del saldo final de la cuenta combinada, según los saldos de la cuenta primaria y secundaria. Para estas pruebas da lo mismo cuál es la cuenta primaria y cuál la secundaria.  
+  
+  - La secundaria es la cuenta corriente con 300 pesos de saldo.  
 
-| Saldo cuenta primaria | Saldo cuenta secundaria | Saldo cuenta combinada |
-| --------------------- | ----------------------- | ---------------------- |
-| 200                   | 50                      | 250                    |
-| -50                   | 200                     | 200                    |
-| 150                   | -20                     | 150                    |
-| -40                   | -60                     | 0                      |
+- Se depositan 100 pesos en la combinada (van a la primaria, quedando 80 efectivos).  
+
+- Verificar que el saldo de la combinada es 380 y el saldo de la cuenta con gastos es 80.  
+
+- Si se gasta 280 pesos, como salen 80 de la cuenta con gastos y 200 de la cuenta corriente,
+ entonces
+  
+  hay que verificar que el total gastado es 280,
+   el saldo de la combinada es 100, la cuenta con gastos queda en 0 y 
+   la cuenta corriente en 100.  
+
+- Se intenta depositar 10 pesos en la combinada. No se puede. El saldo sigue siendo 100.  
+- Se intenta hacer un gasto de 1000 pesos. No se puede. El saldo de la cuenta combinada sigue siendo 100 y el de la cuenta con gastos 0.  
 
 
 

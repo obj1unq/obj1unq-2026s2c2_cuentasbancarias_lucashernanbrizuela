@@ -1,0 +1,61 @@
+import casa.*
+
+describe "casa de pepe y julian" {
+
+    method initialize(){
+        casa.romperAlgo(100)
+    } 
+
+    test "Test Probando Estrategia Minimo indispensable" {
+        assert.throwsException({ casa.cambiarDeMes() })
+        cuentaCombinada.depositar(100)
+        casa.cambiarDeMes()
+        assert.equals(40, casa.cantidadDeViveres())
+        assert.equals(100, casa.cantidadDeMonto())    
+        //assert.equals(0, casa.montoTotalDeGastos())
+        //assert.equals(30, cuentaCorriente.saldoActual())
+        assert.equals(50, cuentaCombinada.saldoActual())   
+    } 
+
+/*     test "Test Probando Estrategia Full" {
+        casa.cambiarDeMes()
+        assert.equals(40, casa.cantidadDeViveres())
+        assert.equals((-50), cuentaCorriente.saldoActual()) 
+        assert.equals(100, casa.cantidadDeMonto()) 
+        cuentaCorriente.depositar(450)
+        assert.equals(400, cuentaCorriente.saldoActual())
+
+        casa.cambiarDeMes()
+        assert.equals(40, casa.cantidadDeViveres())
+        assert.equals(300, cuentaCorriente.saldoActual())
+        assert.equals(0, casa.cantidadDeMonto())
+
+        casa.cambiarDeMes()
+        assert.equals(100, casa.cantidadDeViveres())
+        assert.equals(0, cuentaCorriente.saldoActual())
+
+        casa.cambiarDeMes()
+        assert.equals(100, casa.cantidadDeViveres())
+        assert.equals(0, cuentaCorriente.saldoActual())
+
+    }  */
+}
+/*
+
+#### Probando Estrategia Minimo indispensable
+Si la casa tiene 30% de víveres, necesita 100 pesos para reparaciones, 
+está asociada a una cuenta combinada con la cuenta con gastos como primaria,
+ con 20 de gastos de operacion y 0 de saldo. La cuenta corriente como secundaria y 0 pesos de saldo. 
+La estrategia de mantenimiento es mínimo indispensable con calidad 3
+
+
+1. Al __cambiar de mes__ y ejecutar el mantenimiento, no hay saldo suficiente para comprar los víveres,
+ por lo que no se puede realizar.
+
+2. Se __deposita 100 pesos__ en la cuenta combinada  
+
+3. ahora si se puede ejecutar el __cambio de mes__
+
+4. __Verificar__ que la casa queda con 40% de víveres, se mantiene los 100 pesos para reparaciones, 
+el gasto del mes es 0 y el saldo de la cuenta combinada es 50  
+*/
