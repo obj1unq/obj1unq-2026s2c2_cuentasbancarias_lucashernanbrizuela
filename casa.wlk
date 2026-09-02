@@ -5,7 +5,7 @@ object casa {
     var montoDeReparaciones = 0
 
     const estrategiaDeMantenimiento = estrategiaMínimoEIndispensable
-    const cuentaPredeterminada = cuentaCombinada 
+    const cuentaPredeterminada = cuentaCorriente 
 
     method realizarGasto(monto) {
      montoTotalPorAhora += monto
@@ -22,7 +22,7 @@ object casa {
 
     method cambiarDeMes() {
       montoTotalPorAhora = 0
-      estrategiaDeMantenimiento.ejecutarMantenimiento(self)
+      //estrategiaDeMantenimiento.ejecutarMantenimiento(self)
     }
 
     //PARTE3
@@ -129,7 +129,7 @@ object estrategiaFull {
 
 
 object cuentaCorriente {
-    var saldoActual = 0
+    var saldoActual = 50
 
     method saldoActual() {
       return saldoActual
@@ -148,17 +148,11 @@ object cuentaCorriente {
         saldoActual = monto
     }
 
-/*     method extraerLoMaximoPosible(monto) {
-      if (monto > saldoActual){
-        saldoActual = 0
-      }
-    } */
-
 
 }
 
 object cuentaConGastosDeMantenimiento {
-    var saldoActual = 0 //80
+    var saldoActual = 0
 
     method saldoActual() {
       return saldoActual
@@ -199,18 +193,18 @@ object cuentaConGastosDeMantenimiento {
 
 
 object cuentaCombinada {
-  var cuentaPrimaria   = cuentaConGastosDeMantenimiento //80 -- 0
-  var cuentaSecundaria = cuentaCorriente //300    -  280-0
+  var cuentaPrimaria   = cuentaConGastosDeMantenimiento 
+  var cuentaSecundaria = cuentaCorriente
 
   method depositar(monto) {
     cuentaPrimaria.depositar(monto)
   }
 
-  method extraer(monto) { //280
+  method extraer(monto) { 
     self.esPosibleExtraer(monto, self.saldoActual())
-    //self.esPosibleExtraer(monto, cuentaPrimaria.saldoActual())
     cuentaPrimaria.extraerLoMaximoPosible(monto)
     cuentaSecundaria.extraer(monto - cuentaPrimaria.saldoActual())
+    
     
   }
 
@@ -220,7 +214,7 @@ object cuentaCombinada {
     }
   }
 
-  method saldoActual() { //80 --- 20
+  method saldoActual() {
     return self.saldoSICeroSIno(cuentaPrimaria.saldoActual()) + self.saldoSICeroSIno(cuentaSecundaria.saldoActual())
   }
 

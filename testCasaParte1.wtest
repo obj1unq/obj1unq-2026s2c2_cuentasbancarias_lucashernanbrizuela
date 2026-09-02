@@ -3,11 +3,12 @@ import casa.*
 describe "casa de pepe y julian" {
 
   
-  method initialize() {
-    cuentaCorriente.configurarSaldo(300)
-  }
+  
 
   test "Test de cuentas1" {
+    cuentaCorriente.configurarSaldo(300)
+    assert.equals(300, cuentaCorriente.saldoActual())
+    assert.equals(0, casa.montoTotalDeGastos())
     casa.realizarGasto(200)
     assert.equals(100, cuentaCorriente.saldoActual())
     assert.equals(200, casa.montoTotalDeGastos())
@@ -18,6 +19,15 @@ describe "casa de pepe y julian" {
     assert.equals(0, casa.montoTotalDeGastos())
   }
 
+  /*
+  - Configurar la casa con la cuenta corriente con saldo 300. El total gastado en el mes es 0.  
+- Hacer un gasto de 200. El saldo queda en 100. El total gastado del mes es 200.  
+- Hacer un gasto de 400. El saldo queda en -300. El total gastado del mes es 600.  
+- Indicar que cambió el mes. El total gastado ahora es 0.  
+  
+  
+  */
+
   test "Test de cuentas2" {
     cuentaCorriente.configurarSaldo(-40)
     cuentaConGastosDeMantenimiento.configurarSaldo(-60)
@@ -25,15 +35,18 @@ describe "casa de pepe y julian" {
   }
 
   test "Test de cuentas3" {
+    cuentaConGastosDeMantenimiento.configurarSaldo(0)
+    cuentaCorriente.configurarSaldo(300)
 
     cuentaCombinada.depositar(100)
     assert.equals(380, cuentaCombinada.saldoActual())
     assert.equals(80, cuentaConGastosDeMantenimiento.saldoActual())
     casa.realizarGasto(280)
     assert.equals(280, casa.montoTotalDeGastos())
+    assert.equals(100, cuentaCombinada.saldoActual())
+    assert.equals(0, cuentaConGastosDeMantenimiento.saldoActual())
     //assert.equals(100, cuentaCorriente.saldoActual())
-     assert.equals(100, cuentaCombinada.saldoActual())
-     /*
+    /*
     assert.equals(0, cuentaConGastosDeMantenimiento.saldoActual())
     assert.equals(100, cuentaCorriente.saldoActual())
 
@@ -42,28 +55,28 @@ describe "casa de pepe y julian" {
 
     assert.throwsException({ casa.realizarGasto(1000) })
     assert.equals(100, cuentaCombinada.saldoActual())
-    assert.equals(0, cuentaConGastosDeMantenimiento.saldoActual())  */
+    assert.equals(0, cuentaConGastosDeMantenimiento.saldoActual()) */
   }
 
 }
 
 /*
-  
+- Configurar la cuenta combinada con:  
+
+  - La primaria es la cuenta con gastos con 20 pesos de costo de operación y 0 de saldo.  
+
   - La secundaria es la cuenta corriente con 300 pesos de saldo.  
 
 - Se depositan 100 pesos en la combinada (van a la primaria, quedando 80 efectivos).  
 
 - Verificar que el saldo de la combinada es 380 y el saldo de la cuenta con gastos es 80.  
 
-- Si se gasta 280 pesos, como salen 80 de la cuenta con gastos y 200 de la cuenta corriente,
- entonces
-  
-  hay que verificar que el total gastado es 280,
-   el saldo de la combinada es 100, la cuenta con gastos queda en 0 y 
-   la cuenta corriente en 100.  
+- Si se gasta 280 pesos, como salen 80 de la cuenta con gastos y 200 de la cuenta corriente, entonces hay que verificar que 
+     el total gastado es 280, el saldo de la combinada es 100, la cuenta con gastos queda en 0 y la cuenta corriente en 100. 
 
 - Se intenta depositar 10 pesos en la combinada. No se puede. El saldo sigue siendo 100.  
 - Se intenta hacer un gasto de 1000 pesos. No se puede. El saldo de la cuenta combinada sigue siendo 100 y el de la cuenta con gastos 0.  
+
 
 
 
